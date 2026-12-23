@@ -1,0 +1,95 @@
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.form-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
+}
+
+.form-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
+}
+
+.form-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ingredient-row,
+.step-row {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+}
+
+.ingredient-row {
+  grid-template-columns: minmax(0, 1fr) 110px 44px;
+}
+
+.step-row {
+  grid-template-columns: 20px minmax(0, 1fr) 44px;
+}
+
+.step-row-number {
+  line-height: 44px;
+  color: var(--persimmon);
+}
+
+/* Tinggi kolom langkah mengikuti panjang teksnya */
+textarea.step-input {
+  height: auto;
+  min-height: 44px;
+  padding-block: 8px;
+  field-sizing: content;
+  resize: none;
+}
+
+.remove-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.add-button {
+  align-self: flex-start;
+  padding-left: 0;
+}
+
+@media (max-width: 900px) {
+  .form-top,
+  .form-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .recipe-form {
+    padding: 16px;
+  }
+}

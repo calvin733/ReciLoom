@@ -1,0 +1,57 @@
+.photo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photo-box {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 184px;
+  padding: 8px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+
+.photo-preview {
+  position: relative;
+  width: 100%;
+  height: 166px;
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.photo-actions {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  padding: 2px 4px;
+  border-radius: 6px;
+  background: rgb(40 43 42 / 70%);
+  color: var(--surface);
+}
+
+.photo-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.photo-actions button + button {
+  border-left: 1px solid rgb(255 255 255 / 35%);
+}

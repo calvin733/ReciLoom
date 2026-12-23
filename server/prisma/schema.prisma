@@ -1,0 +1,95 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  recipes      Recipe[]
+}
+
+enum RecipeStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Recipe {
+  id          Int          @id @default(autoincrement())
+  title       String
+  description String       @default("")
+  photoUrl    String?
+  status      RecipeStatus @default(DRAFT)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  // Pemilik resep
+  authorId Int
+  author   User @relation(fields: [authorId], references: [id])
+
+  // Penanda variasi. Tetap true walaupun resep original-nya sudah dihapus
+  isVariation Boolean @default(false)
+
+  // Hanya diisi pada variasi. Jadi kosong kalau resep original-nya dihapus
+  originalId Int?
+  original   Recipe?  @relation("RecipeVariations", fields: [originalId], references: [id], onDelete: SetNull)
+  variations Recipe[] @relation("RecipeVariations")
+
+  ingredients Ingredient[]
+  steps       Step[]
+
+  @@index([authorId])
+  @@index([originalId])
+}
+
+model Ingredient {
+  id       Int    @id @default(autoincrement())
+  position Int
+  name     String
+  amount   String @default("")
+
+  recipeId Int
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([recipeId, position])
+}
+
+model Step {
+  id          Int    @id @default(autoincrement())
+  position    Int
+  instruction String
+
+  recipeId Int
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([recipeId, position])
+}
+
+model Photo {
+  id        String   @id @default(uuid())
+  mimeType  String
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+// Bentuk tabel ini ditentukan oleh connect-pg-simple
+model Session {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("session")
+}

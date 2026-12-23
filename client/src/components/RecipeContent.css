@@ -1,0 +1,65 @@
+.recipe-content {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.ingredients {
+  padding: 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.directions {
+  padding-top: 24px;
+}
+
+.recipe-content .heading {
+  padding: 0 8px;
+  margin-bottom: 8px;
+}
+
+.content-row {
+  display: flex;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.content-row:last-child {
+  border-bottom: 0;
+}
+
+/* Baris yang berbeda dari original */
+.content-row-changed,
+.content-row-added,
+.content-row-removed {
+  border-radius: 4px;
+  background: var(--persimmon-subtle);
+}
+
+.content-row-removed p:first-child {
+  text-decoration: line-through;
+}
+
+.amount {
+  flex: none;
+  max-width: 50%;
+  margin-left: auto;
+}
+
+.step-number {
+  flex: none;
+  width: 24px;
+  padding-top: 3px;
+  color: var(--persimmon);
+}
+
+@media (max-width: 800px) {
+  .recipe-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

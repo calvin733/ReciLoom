@@ -1,0 +1,73 @@
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  --page-padding: max(24px, calc((100% - 1168px) / 2));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 var(--page-padding);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-left,
+.header-right,
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.header-left {
+  gap: 32px;
+}
+
+.header-right,
+.nav {
+  gap: 12px;
+}
+
+.logo {
+  font: 600 22px/25px "Geist", sans-serif;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 2px 8px 0;
+  border-bottom: 2px solid transparent;
+  font: 600 14px/1.4 "Plus Jakarta Sans", sans-serif;
+}
+
+.nav-link-active {
+  border-color: var(--persimmon);
+  color: var(--persimmon);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  padding: 0 var(--page-padding);
+}
+
+.footer {
+  margin: 0 var(--page-padding);
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 8px;
+  }
+
+  .header-left {
+    gap: 12px;
+  }
+}
