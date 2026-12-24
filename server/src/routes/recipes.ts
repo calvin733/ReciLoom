@@ -9,7 +9,6 @@ import { deleteUnusedPhoto } from "./photos.ts";
 
 export const recipesRouter = Router();
 
-// Data secukupnya untuk satu kartu resep
 const cardSelect = {
   id: true,
   title: true,
@@ -19,7 +18,6 @@ const cardSelect = {
   author: { select: { id: true, name: true } },
 } satisfies Prisma.RecipeSelect;
 
-// Bahan dan langkah, selalu urut sesuai position
 const contentSelect = {
   ingredients: {
     select: { name: true, amount: true },
@@ -46,7 +44,6 @@ recipesRouter.get("/", async (_req, res) => {
   res.json(recipes);
 });
 
-// Semua resep milik user yang login, draft dan published
 recipesRouter.get("/mine", async (req, res) => {
   const recipes = await prisma.recipe.findMany({
     where: { authorId: requireUser(req) },
@@ -72,14 +69,12 @@ recipesRouter.get("/:id", async (req, res) => {
     },
   });
 
-  // Draft hanya boleh dilihat pemiliknya
   const canView =
     recipe?.status === "PUBLISHED" || recipe?.author.id === req.session.userId;
   if (!recipe || !canView) throw new HttpError(404, "Recipe not found.");
   res.json(recipe);
 });
 
-// Nomor urut (position) diambil dari urutan di array
 function toIngredientRows(input: RecipeInput) {
   return input.ingredients.map((item, index) => ({ ...item, position: index + 1 }));
 }
@@ -96,7 +91,6 @@ async function findOwnRecipe(id: number, userId: number) {
   return recipe;
 }
 
-// Aturan variasi: original harus published, bukan variasi, dan milik orang lain
 async function checkOriginal(originalId: number, userId: number) {
   const original = await prisma.recipe.findUnique({ where: { id: originalId } });
   if (!original || original.status !== "PUBLISHED") {
@@ -140,8 +134,6 @@ recipesRouter.put("/:id", async (req, res) => {
     throw new HttpError(400, "A published recipe can't become a draft again.");
   }
 
-  // Bahan dan langkah lama dihapus, lalu ditulis ulang. Transaction membuat
-  // semuanya berhasil bersama atau batal bersama.
   const recipeId = before.id;
   await prisma.$transaction([
     prisma.ingredient.deleteMany({ where: { recipeId } }),

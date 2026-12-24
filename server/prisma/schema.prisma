@@ -35,14 +35,11 @@ model Recipe {
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 
-  // Pemilik resep
   authorId Int
   author   User @relation(fields: [authorId], references: [id])
 
-  // Penanda variasi. Tetap true walaupun resep original-nya sudah dihapus
   isVariation Boolean @default(false)
 
-  // Hanya diisi pada variasi. Jadi kosong kalau resep original-nya dihapus
   originalId Int?
   original   Recipe?  @relation("RecipeVariations", fields: [originalId], references: [id], onDelete: SetNull)
   variations Recipe[] @relation("RecipeVariations")
@@ -84,7 +81,6 @@ model Photo {
   createdAt DateTime @default(now())
 }
 
-// Bentuk tabel ini ditentukan oleh connect-pg-simple
 model Session {
   sid    String   @id @db.VarChar
   sess   Json     @db.Json

@@ -29,7 +29,6 @@ textarea.field-input {
   resize: vertical;
 }
 
-/* Tidak terlihat, tetapi tetap dibaca screen reader */
 .visually-hidden {
   position: absolute;
   width: 1px;

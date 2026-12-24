@@ -1,6 +1,5 @@
 const maxSize = 1200
 
-// Kecilkan foto di browser supaya upload cepat dan database tidak cepat penuh
 export async function resizePhoto(file: File): Promise<Blob> {
   const image = await createImageBitmap(file).catch(() => {
     throw new Error('Choose a JPG, PNG, or WebP photo.')

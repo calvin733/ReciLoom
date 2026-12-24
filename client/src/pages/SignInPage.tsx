@@ -15,7 +15,6 @@ export function SignInPage() {
   const [error, setError] = useState<ApiError | null>(null)
   const [sending, setSending] = useState(false)
 
-  // Setelah login, kembali ke halaman sebelumnya atau ke Explore
   const from: string = location.state?.from ?? '/'
   if (user) return <Navigate to={from} state={location.state} replace />
 

@@ -25,7 +25,6 @@ export type RecipeDetail = RecipeCardData & {
   description: string
   ingredients: Ingredient[]
   steps: Step[]
-  // null pada resep original, dan pada variasi yang original-nya sudah dihapus
   original: {
     id: number
     title: string

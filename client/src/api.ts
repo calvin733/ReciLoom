@@ -31,7 +31,6 @@ export async function api<T>(path: string, method: Method = 'GET', body?: unknow
   const response = await fetch(`/api${path}`, { method, headers, body: payload })
   if (response.status === 204) return undefined as T
 
-  // Kalau server mati, jawabannya bisa bukan JSON
   const data = await response.json().catch(() => null)
   if (!response.ok) {
     const message = data?.error ?? 'Something went wrong. Please try again.'

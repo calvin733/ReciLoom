@@ -15,7 +15,6 @@ async function useCsrfToken(agent: Agent) {
   agent.set("X-CSRF-Token", res.body.token);
 }
 
-// agent menyimpan cookie, seperti browser
 export async function createGuest() {
   const agent = request.agent(app);
   await useCsrfToken(agent);
@@ -28,7 +27,7 @@ export async function registerUser(name: string) {
     .post("/api/auth/register")
     .send({ name, email: `${name}@example.com`, password: "password123" })
     .expect(201);
-  await useCsrfToken(agent); // session baru, token baru
+  await useCsrfToken(agent);
   return agent;
 }
 

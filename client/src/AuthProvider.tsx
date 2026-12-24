@@ -4,7 +4,6 @@ import { AuthContext } from './auth.ts'
 import type { User } from './types.ts'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  // undefined = belum tahu, null = guest
   const [user, setUser] = useState<User | null | undefined>(undefined)
 
   useEffect(() => {

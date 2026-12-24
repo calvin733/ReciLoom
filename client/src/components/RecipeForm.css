@@ -53,7 +53,6 @@
   color: var(--persimmon);
 }
 
-/* Tinggi kolom langkah mengikuti panjang teksnya */
 textarea.step-input {
   height: auto;
   min-height: 44px;

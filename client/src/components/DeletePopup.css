@@ -8,7 +8,6 @@
   color: var(--text-primary);
 }
 
-/* Latar gelap di belakang popup */
 .popup::backdrop {
   background: rgb(40 43 42 / 50%);
 }

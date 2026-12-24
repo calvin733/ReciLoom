@@ -17,7 +17,6 @@ export function Layout({ active = 'explore', children }: Props) {
 
   async function logOut() {
     await api('/auth/logout', 'POST')
-    // Digabung supaya tidak sempat dialihkan ke halaman Log in
     startTransition(() => {
       navigate('/')
       setUser(null)

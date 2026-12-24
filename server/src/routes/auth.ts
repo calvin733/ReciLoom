@@ -23,7 +23,6 @@ const loginSchema = z.object({
   password: z.string().min(1, "Password is required.").max(100, "Password is too long."),
 });
 
-// Buat session baru lalu catat siapa yang login
 function startSession(req: Request, userId: number) {
   return new Promise<void>((resolve, reject) => {
     req.session.regenerate((error) => {

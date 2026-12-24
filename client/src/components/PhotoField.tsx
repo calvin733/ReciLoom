@@ -16,7 +16,7 @@ export function PhotoField({ photoUrl, onChange }: Props) {
 
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
-    event.target.value = '' // supaya file yang sama bisa dipilih lagi
+    event.target.value = ''
     if (!file) return
 
     setUploading(true)

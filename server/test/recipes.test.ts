@@ -97,7 +97,6 @@ test("variasi tetap variasi setelah original dihapus", async () => {
   expect(detail.body.isVariation).toBe(true);
   expect(detail.body.original).toBeNull();
 
-  // Tetap tidak bisa divariasikan lagi
   await rina
     .post("/api/recipes")
     .send(recipeBody({ originalId: variation.body.id }))

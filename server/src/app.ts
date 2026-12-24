@@ -9,13 +9,11 @@ import { sessionMiddleware } from "./session.ts";
 
 const app = express();
 
-// Saat online, server berada di belakang proxy milik Vercel
 if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
 
 app.use(express.json());
 app.use(sessionMiddleware);
 
-// Jawaban API berisi data pribadi, jadi jangan disimpan di cache
 app.use("/api", (_req, res, next) => {
   res.set("Cache-Control", "no-store");
   next();

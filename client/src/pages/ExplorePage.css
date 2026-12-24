@@ -13,12 +13,10 @@
   gap: 16px;
 }
 
-/* Ikon panah kiri diputar supaya menunjuk ke bawah */
 .hero-button svg {
   transform: rotate(-90deg);
 }
 
-/* Taruh fotomu di client/public/hero.jpg */
 .hero-photo {
   width: 616px;
   max-width: 55%;

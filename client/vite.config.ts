@@ -5,7 +5,6 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [react()],
   server: {
-    // Permintaan ke /api diteruskan ke server Express
     proxy: { '/api': 'http://localhost:3000' },
   },
   test: { environment: 'jsdom' },

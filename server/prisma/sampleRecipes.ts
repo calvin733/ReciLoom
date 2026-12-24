@@ -1,4 +1,3 @@
-// Isi resep contoh. Urutan di daftar menjadi nomor bahan dan nomor langkah
 export const japaneseCheesecake = {
   title: "Japanese Cheesecake",
   photo: "japanese-cheesecake.jpg",

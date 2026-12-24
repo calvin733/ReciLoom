@@ -26,7 +26,6 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
     return;
   }
 
-  // HttpError buatan kita, atau error dari Express (misalnya JSON rusak)
   if (typeof error.status === "number" && error.status < 500) {
     res.status(error.status).json({ error: error.message });
     return;

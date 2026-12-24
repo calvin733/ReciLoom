@@ -1,6 +1,5 @@
 import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 
-// Maksimal 10 login gagal per 15 menit untuk kombinasi IP dan email
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,

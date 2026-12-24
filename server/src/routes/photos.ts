@@ -39,7 +39,6 @@ photosRouter.get("/:id", async (req, res) => {
   res.send(Buffer.from(photo.data));
 });
 
-// Hapus foto kalau tidak ada lagi resep yang memakainya
 export async function deleteUnusedPhoto(photoUrl: string | null) {
   if (!photoUrl) return;
   const stillUsed = await prisma.recipe.count({ where: { photoUrl } });

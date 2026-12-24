@@ -3,7 +3,6 @@ import argon2 from "argon2";
 import { prisma } from "../src/db.ts";
 import { basqueCheesecake, boluPandan, japaneseCheesecake } from "./sampleRecipes.ts";
 
-// Ubah satu resep contoh menjadi bentuk yang diminta Prisma
 function toRecipeData(sample: typeof japaneseCheesecake) {
   return {
     title: sample.title,
@@ -52,7 +51,6 @@ if (sudahAda) {
   console.log("Data contoh dibuat: 2 user dan 3 resep.");
 }
 
-// Pasang foto ke resep contoh yang belum punya foto
 for (const sample of [japaneseCheesecake, basqueCheesecake, boluPandan]) {
   const recipe = await prisma.recipe.findFirst({
     where: { title: sample.title, photoUrl: null, author: { email: sample.authorEmail } },

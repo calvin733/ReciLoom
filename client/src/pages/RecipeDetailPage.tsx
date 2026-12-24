@@ -23,7 +23,6 @@ export function RecipeDetailPage() {
   if (error?.status === 404) return <NotFoundPage />
   if (error) return <Layout><p className="error-text page-message">{error.message}</p></Layout>
   if (!recipe) return <Layout>{null}</Layout>
-  // key membuat pilihan Compare kembali tertutup saat pindah ke resep lain
   return <RecipeView key={recipe.id} recipe={recipe} />
 }
 
@@ -33,7 +32,6 @@ function showAsSame<T>(items: T[]): ComparedRow<T>[] {
 
 function RecipeView({ recipe }: { recipe: RecipeDetail }) {
   const { user } = useAuth()
-  // Diisi oleh tombol View original recipe di halaman variasi
   const variationId: number | undefined = useLocation().state?.variationId
   const [comparing, setComparing] = useState(false)
   const [popupOpen, setPopupOpen] = useState(false)
@@ -148,7 +146,6 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
   )
 }
 
-// Guest diarahkan ke Log in dulu, lalu kembali ke resep ini
 function MakeVariationLink({ recipeId, secondary }: { recipeId: number; secondary?: boolean }) {
   const { user } = useAuth()
   const { state } = useLocation()

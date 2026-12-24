@@ -27,7 +27,6 @@ export function NewVariationPage() {
   if (error) return <LoadError error={error} />
   if (!original) return <Layout active="my-recipes">{null}</Layout>
 
-  // Variasi hanya dari resep original milik orang lain
   if (original.isVariation || original.author.id === user?.id) {
     return <Navigate to={`/recipes/${original.id}`} replace />
   }
@@ -73,7 +72,6 @@ function RecipeEditor({ mode, recipe }: { mode: Mode; recipe?: RecipeDetail }) {
   const [saved, setSaved] = useState(location.state?.saved === true)
   const [popupOpen, setPopupOpen] = useState(false)
 
-  // Saat membuat variasi, recipe adalah original-nya
   const original = mode === 'variation' ? recipe : recipe?.original
   const isExisting = mode === 'draft' || mode === 'published'
 
@@ -102,7 +100,6 @@ function RecipeEditor({ mode, recipe }: { mode: Mode; recipe?: RecipeDetail }) {
       } else if (isExisting) {
         setSaved(true)
       } else {
-        // Draft pertama kali tersimpan: lanjut di alamat edit supaya tidak dobel
         navigate(`/recipes/${id}/edit`, { replace: true, state: { saved: true } })
       }
     } catch (caught) {

@@ -1,7 +1,3 @@
-// Ikon dari Iconify, sama dengan yang dipakai di Figma.
-// Nama lengkap tiap ikon ada di komentar di atasnya.
-
-// eva:arrow-ios-back-outline
 export function BackIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -13,7 +9,6 @@ export function BackIcon() {
   )
 }
 
-// eva:arrow-ios-forward-outline
 export function ForwardIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -25,7 +20,6 @@ export function ForwardIcon() {
   )
 }
 
-// eva:close-outline
 export function CloseIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -37,7 +31,6 @@ export function CloseIcon() {
   )
 }
 
-// eva:search-outline
 export function SearchIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -49,7 +42,6 @@ export function SearchIcon() {
   )
 }
 
-// andrsrxn:pencil
 export function PencilIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -72,7 +64,6 @@ export function PencilIcon() {
   )
 }
 
-// akar-icons:trash-can
 export function TrashIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">

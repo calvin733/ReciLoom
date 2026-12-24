@@ -8,7 +8,6 @@ export type FormValues = {
   steps: { key: string; instruction: string }[]
 }
 
-// Kunci: nama kolom (title, ingredients, ...) atau key milik satu baris
 export type FormErrors = Record<string, string | undefined>
 
 let lastKey = 0
@@ -41,7 +40,6 @@ export function createFormValues(recipe?: RecipeDetail): FormValues {
   }
 }
 
-// Baris yang benar-benar kosong tidak ikut dikirim
 export function getFilledRows(values: FormValues) {
   return {
     ingredients: values.ingredients.filter((row) => row.name.trim() || row.amount.trim()),
@@ -49,7 +47,6 @@ export function getFilledRows(values: FormValues) {
   }
 }
 
-// Server menjawab "ingredients.1.name", form butuh key milik baris itu
 export function toFormErrors(values: FormValues, fields: Record<string, string>): FormErrors {
   const filled = getFilledRows(values)
   const errors: FormErrors = {}
