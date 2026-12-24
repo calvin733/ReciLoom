@@ -33,12 +33,12 @@ export function ExplorePage() {
     <Layout>
       <section className="hero">
         <div className="hero-text">
-          <h1 className="title">Recipes to make your own</h1>
+          <h1 className="title">Every cook has their own version</h1>
           <p className="muted">
-            Start with a community recipe and try your changes in a private draft.
+            Find a recipe, change a few things, and share yours.
           </p>
           <a href="#recipes" className="button button-primary hero-button">
-            Explore Recipe
+            Explore recipes
             <BackIcon />
           </a>
         </div>
